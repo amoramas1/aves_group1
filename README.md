@@ -15,4 +15,5 @@ Write the description of the repository
 | Name | GitHub username | Pipeline step | My favorite species of our class, and why |
 | --- | --- | --- | --- |
 | Dhanya | dhanyakeshavakumar| 3. Alignments | Hummingbirds, because is an aztec God |
-
+| --- | --- | --- | --- |
+| Joshua | JoshuaJordan6 | 3. Alignments | My favorite family of birds are storks becasue they look majestic in marshes |
