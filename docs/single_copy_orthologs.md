@@ -1,0 +1,16 @@
+Species
+Homo sapiens
+Mus musculus
+Bos taurus
+Gallus gallus
+Taeniopygia guttata
+Anas platyrhynchos
+Anolis carolinensis
+Alligator mississippiensis
+Chrysemys picta
+Xenopus tropicalis
+Rana temporaria
+Bufo bufo
+Danio rerio
+Oryzias latipes
+Talifugu rubripes
