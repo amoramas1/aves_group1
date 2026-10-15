@@ -12,20 +12,14 @@ mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
 
 while read -r SPECIES
 do
-    NAME=$(echo "${SPECIES}" | tr ' ' '_')
+    NAME=$(echo "${SPECIES}" | tr ' ' '_') 
 
-    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip" < /dev/null
+    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
+      unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
 
-    if [ ! -s "${INPUTDIR}/${NAME}.zip" ]
-    then
-        echo "WARNING: download failed for ${SPECIES}. Skipping..."
-        continue
-    fi
+    mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/cds_from_genomic.fna "${INPUTDIR}/${NAME}/${NAME}_cds.fna"
+    mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/protein.faa "${INPUTDIR}/${NAME}/${NAME}_protein.faa"
 
-    unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
-
-    cp "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/cds_from_genomic.fna "${INPUTDIR}/${NAME}_cds.fna"
-    cp "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/protein.faa "${INPUTDIR}/${NAME}_protein.faa"
-
-    echo ">>> ${NAME} done"
 done < "${SPECIESLIST}"
+
+rm ${INPUTDIR}/*.zip
