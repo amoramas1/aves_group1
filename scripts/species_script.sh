@@ -24,6 +24,7 @@ SPECIESLIST="${INPUTDIR}/species.txt"
 
 #rm ${INPUTDIR}/*.zip
 
+# Combine assembly metadata JSONL files from all species into one file
 cat ${INPUTDIR}/*/ncbi_dataset/data/assembly_data_report.jsonl > ${OUTPUTDIR}/all_assembly_reports.jsonl
-
+# Convert the combined metadata into a tab-separated genome summary table
 dataformat tsv genome --inputfile ${OUTPUTDIR}/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > ${OUTPUTDIR}/genomes_summary.tsv
