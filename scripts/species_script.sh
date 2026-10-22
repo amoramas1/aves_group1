@@ -1,5 +1,9 @@
 #!/bin/bash
 
+## Author: Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart
+## Date: 10/21/2026
+## Description: This script downloads the genome assemblies for a list of species, extracts the coding sequences (CDS) and protein sequences, and generates summary statistics for each species. It also combines assembly metadata into a single file and creates a genome summary table.
+
 PROJECTDIR="$HOME/btec_640/genomics_project"
 REPODIR="${PROJECTDIR}/aves_group1"
 
