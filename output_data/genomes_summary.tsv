@@ -10,7 +10,10 @@ GCF_016699485.2	Gallus gallus	bGalGal1.mat.broiler.GRCg7b	18023
 GCF_000001405.40	Homo sapiens	GRCh38.p14	20076
 GCF_000001635.27	Mus musculus	GRCm39	22198
 GCF_053564925.1	Oryzias latipes	Olatipes_Hd-rR_3.1	23581
+<<<<<<< HEAD
 GCF_905171775.1	Rana temporaria	aRanTem1.1	23707
+=======
+>>>>>>> 320a059c82f8258d47463615b8f05f9160eef65d
 GCF_048771995.1	Taeniopygia guttata	bTaeGut7.mat	16799
 GCF_901000725.3	Takifugu rubripes	fTakRub1.3	22090
 GCF_000004195.4	Xenopus tropicalis	UCB_Xtro_10.0	21901
