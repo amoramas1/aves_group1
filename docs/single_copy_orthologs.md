@@ -1,10 +1,10 @@
 Genomics Project: Searching for Lineage-Specific Adaptations in Vertebrates
-##################################################
+__________________________________________________________
 Authors: Dhanya, Brooke, Anesu, Joshua, Andrès
-##################################################
+__________________________________________________________
 Date: 7 October 2026
-##################################################
->- The list of species we are looking at for our genomics project
+__________________________________________________________
+> The list of species we are looking at for our genomics project
 Species
 - Homo sapiens
 - Mus musculus
