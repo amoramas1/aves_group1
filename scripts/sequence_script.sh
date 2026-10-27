@@ -1,4 +1,4 @@
-## Author: Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart
+## Author: Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart, Joshua Thomas
 ## Date: 10/21/2026
 ## Description: 
 
