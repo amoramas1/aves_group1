@@ -1,10 +1,10 @@
 Genomics Project: Searching for Lineage-Specific Adaptations in Vertebrates
-##################################################
+___________________________________________________________
 Authors: Dhanya, Brooke, Anesu, Joshua, Andrès
-##################################################
+___________________________________________________________
 Date: 7 October 2026
-##################################################
->- The list of species we are looking at for our genomics project
+___________________________________________________________
+> The list of species we are looking at for our genomics project
 Species
 >- Homo sapiens
 >- Mus musculus
@@ -21,6 +21,9 @@ Species
 >- Danio rerio
 >- Oryzias latipes
 >- Talifugu rubripes
+
+### genome_project_02
+___________________________________________________________
 
 ## Project Question❓
 *Which genes show evidence of adaptive evolution (positive selection) in each of the five major vertebrate groups, and which genes may have been lost in only one group?*
@@ -120,9 +123,22 @@ dataformat tsv genome --inputfile $OUTPUTDIR/all_assembly_reports.jsonl --fields
 
 `stats` is a command for basic operation for retrieving simple statistics of Fasta/fastq files
 
+> Syntax: seqkit stats [flags]
+Flags:
+  >- -N, --N strings            other N50-like stats. value range [0, 100], multiple values supported,
+  e.g., -N 50,90 or -N 50 -N 90
+  >- -a, --all                  all statistics, including quartiles of seq length, sum_gap, N50
+  >- -b, --basename             only output basename of files
+  >- -E, --fq-encoding string   fastq quality encoding. available values: 'sanger', 'solexa','illumina-1.3+','illumina-1.5+', 'illumina-1.8+'. (default "sanger")
+  >- -G, --gap-letters string   gap letters (default "- .")
+  >- -h, --help                 help for stats
+  >- -e, --skip-err             skip error, only show warning message
+  >- -S, --skip-file-check      skip input file checking when given files or a file list.
+  >- -i, --stdin-label string   label for replacing default "-" for stdin (default "-")
+  >- -T, --tabular              output in machine-friendly tabular format
 
-- Start exploring and understanding `seqkit` tool, [documentation](https://bioinf.shenwei.me/seqkit/) to manipulate your data. 
-- Rename the files and the fasta headers using `seqkit`, get your file statiscs with `seqtkit`
+## step by step tutorial of how to run `seqkit stats` in your data using a loop.
+
 
 
 
