@@ -22,9 +22,6 @@ Species
 >- Oryzias latipes
 >- Talifugu rubripes
 
-### genome_project_02
-___________________________________________________________
-
 ## Project Question❓
 *Which genes show evidence of adaptive evolution (positive selection) in each of the five major vertebrate groups, and which genes may have been lost in only one group?*
 ## 🔭Our focus is on "aves" for this project
