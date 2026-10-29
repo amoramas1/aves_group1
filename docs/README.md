@@ -3,3 +3,11 @@
 =======
 # Docs: Markdown documents, notes and protocols
 >>>>>>> a0624448d12cebf4d09677a065ef74c5c4920e3a
+GIT HUB Commands
+git add * "adds all changes made"
+or 
+git add [file] "adds specified file"
+git commit -m "comment" - "commits changes with a comment"
+git push - "uploads all changes you have commited to github"
+git pull - "pulls al changes made by others"
+git status - "shows the status of whats being pushed"
