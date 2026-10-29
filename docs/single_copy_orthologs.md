@@ -285,3 +285,68 @@ Flags:
 | */data/btec_640/genomics_project/input_data/Taeniopygia_guttata/Taeniopygia_guttata_protein.faa* | FASTA | Protein | 47,631 | 37,328,594 | 31 | 783.7 | 35,228 | 340 | 556 | 959 | 0 | 1,076 | 2,220 | 0 | 0 | 0 | 0 | 606 |
 | */data/btec_640/genomics_project/input_data/Takifugu_rubripes/Takifugu_rubripes_protein.faa* | FASTA | Protein | 46,771 | 34,678,226 | 31 | 741.4 | 31,789 | 332 | 527 | 889 | 0 | 987 | 2,276 | 0 | 0 | 0 | 0 | 519 |
 | */data/btec_640/genomics_project/input_data/Xenopus_tropicalis/Xenopus_tropicalis_protein.faa* | FASTA | Protein | 44,556 | 32,002,685 | 31 | 718.3 | 33,494 | 307 | 491 | 846 | 0 | 984 | 2,200 | 0 | 0 | 0 | 0 | 161 |
+
+
+
+# Genome project 03
+
+# *Preparing the sequences for OrthoFinder*
+
+## What OrthoFinder does
+
+[OrthoFinder](https://github.com/OrthoFinder/OrthoFinder) finds **orthologs** among a set of species. Orthologs are genes in different species that come from the same gene in their common ancestor and were separated by a **speciation** event. **Paralogs** are copies that come from a **duplication** inside a genome.
+
+OrthoFinder works in four steps:
+
+1. **All-vs-all search** – every protein is compared with every protein of all the species using DIAMOND (a much faster BLAST-like tool). This is the slowest step.
+2. **Orthogroups** – proteins that descend from a single gene in the common ancestor of all the species are grouped together. An orthogroup can contain orthologs and paralogs.
+3. **Gene trees** – a phylogenetic tree is built for each orthogroup.
+4. **Species tree and orthologs** – a rooted species tree is inferred, and the gene trees are compared with it to separate orthologs from paralogs and to find gene duplication events.
+
+**Input:** one FASTA file of **protein** sequences per species, all in the same folder. The file name becomes the species name in the results.
+
+**Output:** a `Results_date` folder with the orthogroups, the number of genes per species in each orthogroup, the single-copy orthologs (exactly one gene in every species), the gene trees, the species tree and summary statistics.
+
+**Why we need it in this project:** the single-copy orthologs will be used to detect positive selection, and the gene counts per orthogroup will be used to find putative gene losse
+
+## Why the NCBI files need pre-processing
+
+A typical CDS header from NCBI looks like this:
+
+```
+lcl|NC_000001.11_cds_XP_011540840.1_1 [gene=SAMD11] [db_xref=GeneID:148398] [protein=sterile alpha motif domain-containing protein 11 isoform X1] [protein_id=XP_011540840.1] [location=join(...)] [gbkey=CDS]
+```
+
+These files have four problems for OrthoFinder and the later selection analysis:
+
+| Issue | Why it matters | Step that solves it |
+| --- | --- | --- |
+| **1. Many isoforms per gene** | OrthoFinder cannot tell isoforms of the same gene from paralogs, so it would count them as false duplications | 2b – keep the longest CDS per gene |
+| **2. Long headers with spaces and special characters** (`[`, `=`, `|`) | Many programs cut or change these names, so the names in the results would not match our files | 2c – rename with short codes |
+| **3. Partial CDS and pseudogenes** | They do not code for a complete, functional protein, so they add noise | 2a – filter them out |
+| **4. CDS and protein headers do not match** | The selection analysis aligns the proteins and then the CDS codon by codon, so the same gene needs exactly the same name in both files | 3 – translate our own clean CDS |
+
+### 1a. Set up our species codes
+
+Each sequence is renamed with a short code: the first three letters of the genus + the first three letters of the species epithet, followed by a number (for example `homSap_01`). All teams use exactly the same codes, so our results can be compared.
+
+| File name | Code |
+| --- | --- |
+| *Homo_sapiens* | homSap |
+| *Mus_musculus* | musMus |
+| *Bos_taurus* | bosTau |
+| *Gallus_gallus* | galGal |
+| *Taeniopygia_guttata* | taeGut |
+| *Anas_platyrhynchos* | anaPla |
+| *Anolis_carolinensis* | anoCar |
+| *Alligator_mississippiensis* | allMis |
+| *Chrysemys_picta* | chrPic |
+| *Xenopus_tropicalis* | xenTro |
+| *Rana_temporaria* | ranTem |
+| *Bufo_bufo* | bufBuf |
+| *Danio_rerio* | danRer |
+| *Oryzias_latipes* | oryLat |
+| *Takifugu_rubripes* | takRub |
+
+
+### 2. Filter and rename the sequences with `seqkit`
