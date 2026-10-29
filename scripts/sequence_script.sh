@@ -14,7 +14,7 @@ SPECIESCODE="${DOCDIR}/species_code.txt"
 
 while read -r COL1 COL2
 do  
-    seqkit grep -n -r -p "protein_id=" $DOCDIR/$COL1/${COL1}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" >> $ANALYSISDIR/${COL2}_complete.fna
+    seqkit grep -n -r -p "protein_id=" $INPUTDIR/$COL1/${COL1}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" >> $ANALYSISDIR/${COL2}_complete.fna
 
        # seqkit fx2tab -n -l $ANALYSISDIR/${COL2}_complete.fna | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' | sort -t$'\t' -k1,1 -k3,3nr | awk -F'\t' '!seen[$1]++ {print $2}' > $ANALYSISDIR/${COL2}_longest_ids.txt
 
