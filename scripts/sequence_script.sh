@@ -33,6 +33,24 @@ do
 
 done < $SPECIESCODE
 
+while read -r COL1 COL2
+do  
+# 1. Save the original headers (in the same order as the file)
+seqkit fx2tab -n analysis/${COL2}_longest.fna > analysis/${COL2}_original_headers.tmp
+
+# 2. Rename the headers. Start saving your output files with names that make sense for your
+seqkit replace -p '.+' -r "${COL2}_{nr}" --nr-width 5 analysis/${COL2}_longest.fna > analysis/${COL2}_longest_ids.fna
+
+# 3. Let's add the new headers to our original headers 
+seqkit seq -n analysis/${COL2}_longest_ids.fna > analysis/${COL2}_new_ids.tmp
+
+paste analysis/${COL2}_new_ids.tmp analysis/${COL2}_original_headers.tmp > analysis/${COL2}_headers_index.txt
+# A good way to not generate hundreds of files that you dont need in the future, is to delete temprary files such as the original headers and new headers, we just want to keep the final table that has both.
+
+rm analysis/${COL2}_new_ids.tmp analysis/${COL2}_original_headers.tmp
+
+# you can use rm *tmp but I would recomend to avoid using * when you are learning
+done < $SPECIESCODE
 
 ######
 ### cat $SPECIESCODE | while read -r  COL1 COL2
