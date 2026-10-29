@@ -12,21 +12,21 @@ ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"
 SPECIESLIST="${INPUTDIR}/species.txt"
 
-#mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
+mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
 
-#while read -r SPECIES
-#do
- #   NAME=$(echo "${SPECIES}" | tr ' ' '_') 
+while read -r SPECIES
+do
+   NAME=$(echo "${SPECIES}" | tr ' ' '_') 
 
-  #  datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
-   #   unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
+   datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
+   unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
 
-    #mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/cds_from_genomic.fna "${INPUTDIR}/${NAME}/${NAME}_cds.fna"
-    #mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/protein.faa "${INPUTDIR}/${NAME}/${NAME}_protein.faa"
+   mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/cds_from_genomic.fna "${INPUTDIR}/${NAME}/${NAME}_cds.fna"
+   mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/protein.faa "${INPUTDIR}/${NAME}/${NAME}_protein.faa"
 
-#done < "${SPECIESLIST}"
+done < "${SPECIESLIST}"
 
-#rm ${INPUTDIR}/*.zip
+rm ${INPUTDIR}/*.zip
 
 # Combine assembly metadata JSONL files from all species into one file
 cat ${INPUTDIR}/*/ncbi_dataset/data/assembly_data_report.jsonl > ${OUTPUTDIR}/all_assembly_reports.jsonl
