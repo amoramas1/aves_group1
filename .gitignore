@@ -1,5 +1,7 @@
 # Big data: stays on tule, NEVER on GitHub
 input_data/
+!input_data/species_code.txt
+!input_data/species.txt
 *.fna
 *.faa
 *.fa
