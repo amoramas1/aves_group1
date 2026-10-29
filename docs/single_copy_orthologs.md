@@ -21,6 +21,7 @@ Species
 >- Danio rerio
 >- Oryzias latipes
 >- Talifugu rubripes
+
 ## Step 1: Project Setup and Collaborative GitHub Repository (Activity_01)
 
 ### Overall Goal
@@ -148,7 +149,7 @@ git log --oneline
 >#### INPUTDIR=input_data
 >#### OUTPUTDIR=aves_group1/output_data
 >#### ANALYSISDIR=aves_group1/analysis
-> 
+>#### SPECIESLIST="${INPUTDIR}/species.txt"
 
 
 SPECIES=("Homo sapiens" "Mus musculus" "Bos taurus" "Gallus gallus" "Taeniopygia guttata" "Anas platyrhynchos" "Anolis carolinensis" "Alligator mississippiensis" "Chrysemys picta" "Xenopus tropicalis" "Rana temporaria" "Bufo bufo" "Danio rerio" "Oryzias latipes" "Takifugu rubripes")
@@ -241,7 +242,55 @@ Flags:
 
 ## step by step tutorial of how to run `seqkit stats` in your data using a loop.
 
+```
+seqkit stats --all ${INPUTDIR}/*/*_cds.fna >> ${OUTPUTDIR}/cds_statistics.txt
+seqkit stats --all ${INPUTDIR}/*/*_protein.faa >> ${OUTPUTDIR}/protein_statistics.txt
+```
 
+We could run ```seqkit stats``` for all the files without using loops as we used /*/* which means it goes through all the files and saves in one file using >>  is saving the statistics information into one file 
+
+>- Step 1: look for seqkit documentation and flags to look for a flag that works to pull all the statistics information from each file 
+
+>- Step 2: provide a input directory path with /*/* to look at all the directories and give the path for the output 
+
+>- Step 3: Repeat this step 2 for protein_statistics.txt
+
+### Genome_Project_03
+
+### convert FASTA/Q to tabular format, and provide various information,
+like sequence length, GC content/GC skew.
+
+Attention:
+  1. Fixed three columns (ID, sequence, quality) are outputted for either FASTA
+     or FASTQ, except when flag -n/--name is on. This is for format compatibility.
+  2. The average quality is not the arithmetic average of quartiles (some tools do that).
+     How to compute: 1) take the qscore for each base, 2) convert it back to
+     an error probability, 3) take the mean of those, 4) and then convert that
+     mean error back into a qscore.
+     Reference: https://github.com/shenwei356/seqkit/issues/448
+
+Usage:
+  seqkit fx2tab [flags] 
+Flags:
+  >-a, --alphabet               print alphabet letters
+  >-q, --avg-qual               print average quality of a read
+  >-B, --base-content strings   print base content. (case ignored, multiple values supported) e.g. -B AT
+                               -B N. Note that the denominator is the sequence length
+  >-C, --base-count strings     print base count. (case ignored, multiple values supported) e.g. -C AT -C N
+      --basename               print the basename of input file
+  >-I, --case-sensitive         calculate case sensitive base content/sequence hash
+  >-f, --file-name              print the name of input file
+  >-g, --gc                     print GC content, i.e., (G+C)/(G+C+A+T)
+  >-G, --gc-skew                print GC-Skew
+  >-H, --header-line            print header line
+  >-h, --help                   help for fx2tab
+  >-l, --length                 print sequence length
+  >-n, --name                   only print names (no sequences and qualities)
+  >-Q, --no-qual                only output two column even for FASTQ file
+  >-i, --only-id                print ID instead of full head
+  >-b, --qual-ascii-base int    ASCII BASE, 33 for Phred+33 (default 33)
+  >-s, --seq-hash               print hash (MD5) of sequence
+  >--stdin-label string     label for replacing default "-" for stdin (default "-")
 
 
 
