@@ -57,4 +57,13 @@ done < $SPECIESCODE
 ### THE CODE
 ### done
 
+###seqkit translate
+mkdir -p analysis/orthofinder/
+
+while read -r COL1 COL2
+do
+    seqkit translate analysis/${COL2}_new_ids_cds.fna > analysis/orthofinder/${COL2}_new_ids_protein.faa
+done < $SPECIESCODE
+
+
 
