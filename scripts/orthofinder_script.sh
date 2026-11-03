@@ -10,4 +10,4 @@ ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"
 DOCDIR="${REPODIR}/docs"
 
-primary_transcript ${ANALYSISDIR}
+primary_transcript ${ANALYSISDIR}/orthofinder
