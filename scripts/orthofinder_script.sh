@@ -10,4 +10,9 @@ ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"
 DOCDIR="${REPODIR}/docs"
 
-orthofinder -f  ${ANALYSISDIR}/orthofinder
+orthofinder -f  ${ANALYSISDIR}/orthofinder -t 1
+
+
+## Script to run Orthofinder
+# nohup sh scripts/orthofinder_script.sh > orthofinder_logfile.txt 2>&1 &
+# top

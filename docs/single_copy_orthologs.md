@@ -400,3 +400,64 @@ Each sequence is renamed with a short code: the first three letters of the genus
 
 
 ### 2. Filter and rename the sequences with `seqkit`
+- Explain why we need to remove pseudogenes and partial CDS.
+>- Pseudogenes are defunct genomic sequences that closely resemble functional genes but have lost their protein-coding ability due to mutations (like premature stop codons or frameshifts). 
+>- • They create functional "noise": Pseudogenes generally do not produce functional proteins. Including them in gene functional annotation or pathway analyses introduces dead ends and incorrect biological assumptions.
+>- • They skew evolutionary analyses: Calculating evolutionary rates (like dN/dS ratios) relies on the assumption that sequences are under selective pressure. Since pseudogenes evolve neutrally, including them invalidates these evolutionary metrics.
+>- Partial Coding Sequences are fragments of genes that are incomplete usually missing a start codon, a stop codon, or internal segments often due to sequencing gaps or assembly errors. They are removed because:
+>- • Partial CDS break translation pipelines,  compromise comparative genomics: When comparing genomes across different species, partial CDS can be misidentified as novel genes, lineage-specific gene losses, or pseudogenes, when they are actually just assembly artifacts.
+
+- We will use seqkit grep, look for the syntax of this function in the seqkit documentation and briefly explain the syntax in your markdown document 
+
+> Syntax : Seqkit grep [flag]
+> $ seqkit grep -f id.txt seqs.fq.gz -o result.fq.gz
+
+**Flags:**  
+>- -p, --pattern strings             search pattern. Multiple values supported: comma-separated (e.g., -p "p1,p2") OR use -p multiple times (e.g., -p p1 -p p2). Make sure to quote literal commas, e.g. in regex patterns '"A{2,}"'
+>- -f, --pattern-file string         pattern file (one record per line)
+>- -n, --by-name                     match by full name instead of just ID
+
+
+Discuss with your team, what does the first seqkit grep keep? What does the second one remove? Why do we use the pipe |?
+
+``` 
+seqkit grep -n -r -p "protein_id=" input_data/${YOUR_NAME_VARIABLE}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > analysis/${YOUR_LABEL_VARIABLE}_complete.fna
+```
+>- The first seqkit grep is finding patterns or names in the file and looking for  "protein_id=" from the cds.fna file 
+>- | pipe is used to wait for another function/command, we want it to pause and not end/print the results.
+>- the second grep is removing the partial cds sequences and psuedogene sequences from the complete.fna file specifically looking for "pseudo=true" "partial=" 
+
+
+Check and report how many sequences did you remove?
+Write the command you used to count how many sequences you removed?
+>- So we have the complete.fna file and new cds file without the pseudogene and partial gene sequences. So we get the number of sequences for both the files and substract sequences from the other.
+
+ #### Keep the longest CDS per gene
+
+**Issue addressed: 1.** The input for this step is the **filtered** file from 2a (`homSap_complete.fna`), not the original NCBI file.
+
+```bash
+seqkit fx2tab -n -l analysis/${CODE}_complete.fna \
+  | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' \
+  | sort -t$'\t' -k1,1 -k3,3nr \
+  | awk -F'\t' '!seen[$1]++ {print $2}' \
+  > analysis/${CODE}_longest_ids.txt
+
+seqkit grep -f analysis/${CODE}_longest_ids.txt analysis/${CODE}_complete.fna > analysis/${CODE}_longest.fna
+```
+
+What each part of the pipe produces (we checked each one with `| head`):
+
+| Part | What it does | Example output |
+| --- | --- | --- |
+| `seqkit fx2tab -n -l` | converts the FASTA into a table: `-n` prints only the header (no sequence) and `-l` adds the sequence **length** | `lcl\|NC_..._cds_XP_011540840.1_1 [gene=SAMD11] ...` ⟶ `2046` |
+| 1st `awk` | `match()` finds `[gene=SAMD11]` in the header and `substr()` cuts out the gene name (skips the 6 characters of `[gene=` and the final `]`); `split()` keeps the first word of the header, which is the sequence ID | `SAMD11  lcl\|NC_..._cds_XP_011540840.1_1  2046` |
+| `sort -t$'\t' -k1,1 -k3,3nr` | sorts by gene name (column 1), and inside each gene by length (column 3) **n**umerically in **r**everse, so the longest isoform comes first | |
+| 2nd `awk '!seen[$1]++'` | prints only the **first** line of each gene, i.e. the longest isoform, and keeps only the ID (`$2`) | `lcl\|NC_..._cds_XP_011540840.1_1` |
+| `seqkit grep -f` | keeps the sequences whose ID is in the list (`-f` = read the patterns from a file) | `homSap_longest.fna` |
+
+**Why we need `fx2tab`:** FASTA files cannot be sorted by length directly, because each sequence is spread over several lines. `fx2tab` turns each sequence into **one line** with its header and length, so we can use normal text tools (`awk`, `sort`) to pick the longest one per gene. `seqkit grep -f` then goes back to the FASTA file and extracts those sequences.
+
+**Would this work for any file?** No. It only works for **NCBI** files, because it relies on the `[gene=...]` tag in the header. Files from other databases (e.g. Ensembl) write the gene name in a different way, so the `match()` pattern would need to be changed. If a header had no `[gene=...]` tag, `match()` would fail and all those sequences would end up under the same empty gene name.
+
+**Result (human):

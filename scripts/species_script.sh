@@ -16,7 +16,6 @@ mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
 
 while read -r SPECIES
 do
-<<<<<<< HEAD
    NAME=$(echo "${SPECIES}" | tr ' ' '_') 
 
    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
@@ -27,17 +26,6 @@ do
 
 done < "${SPECIESLIST}"
 
-=======
-    NAME=$(echo "${SPECIES}" | tr ' ' '_') 
-
-    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
-      unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
-
-    mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/cds_from_genomic.fna "${INPUTDIR}/${NAME}/${NAME}_cds.fna"
-    mv "${INPUTDIR}/${NAME}"/ncbi_dataset/data/GCF_*/protein.faa "${INPUTDIR}/${NAME}/${NAME}_protein.faa"
-done < "${SPECIESLIST}"
-
->>>>>>> e2eb890d6b9d12c9d60058c3f41dc231e5057f8e
 rm ${INPUTDIR}/*.zip
 
 # Combine assembly metadata JSONL files from all species into one file
