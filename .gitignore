@@ -9,3 +9,5 @@ input_data/
 *.zip
 *.gz
 analysis/
+**/OrthoFinder/
+**/Results_*/
