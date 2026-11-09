@@ -1,0 +1,113 @@
+nohup: ignoring input
+/opt/conda/bin/src/orthofinder/tools/tree.py:392: SyntaxWarning: invalid escape sequence '\-'
+  \--- H |
+/opt/conda/bin/src/orthofinder/tools/newick.py:341: SyntaxWarning: invalid escape sequence '\s'
+  MATCH = '%s\s*%s\s*(%s)?' % (FIRST_MATCH, SECOND_MATCH, _NHX_RE)
+
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m02:17:36[0m[39;49m : Starting [0m[38;5;136;49mOrthoFinder[0m[39;49m v[0m[38;5;38;49m3.[0m[1;38;5;38;49m1.5[0m
+1 thread(s) for highly parallel tasks (BLAST searches etc.)
+1 thread(s) for OrthoFinder algorithm
+
+[1;38;5;136;49mOrthoFinder[0m[39;49m version [0m[1;38;5;38;49m3.1[0m[38;5;38;49m.[0m[1;38;5;38;49m5[0m[39;49m Copyright [0m[1;39;49m([0m[39;49mC[0m[1;39;49m)[0m[39;49m [0m[1;36;49m2014[0m[39;49m [0m[1;38;5;136;49mDavid Emms[0m
+
+[39;49mResults directory:[0m
+[39;49m    [0m[38;5;36;49m/data/btec_640/genomics_project/aves_group1/analysis/orthofinder/OrthoFinder[0m
+[38;5;36;49m/Results_Nov05/[0m
+
+Checking required programs are installed
+========================================
+[39;49mRunning with the recommended MSA tree inference by default. To revert to legacy [0m
+[39;49mmethod use [0m[32;49m"-M dendroblast"[0m[39;49m.[0m
+
+[39;49mTest can run [0m[32;49m"[0m[38;5;172;49mmcl[0m[32;49m"[0m[39;49m - [0m[1;32;49mok[0m
+[39;49mTest can run [0m[32;49m"[0m[38;5;172;49mfamsa[0m[32;49m"[0m[39;49m - [0m[1;32;49mok[0m
+[39;49mTest can run [0m[32;49m"[0m[38;5;172;49mfasttree[0m[32;49m"[0m[39;49m - [0m[1;32;49mok[0m
+
+Dividing up work for BLAST for parallel processing
+--------------------------------------------------
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   14/14 0:00:01
+
+Running diamond all-versus-all
+==============================
+Using 1 thread(s)
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m02:17:40[0m[39;49m : This may take some time[0m[33;49m...[0m
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   196/196 10:52:27
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:10:07[0m[39;49m : Done all-versus-all sequence search[0m
+
+Running OrthoFinder algorithm
+-----------------------------
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:10:08[0m[39;49m : Initial processing of each species[0m
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   14/14 0:06:46
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:16:55[0m[39;49m : Connected putative homologues[0m
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   14/14 0:00:28
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:21:55[0m[39;49m : Ran MCL[0m
+
+Writing orthogroups to file
+---------------------------
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:22:01[0m[39;49m : Done orthogroups[0m
+
+Analysing Orthogroups
+=====================
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m13:22:01[0m[39;49m : Starting MSA/Trees[0m
+Species tree: Using 4265 orthogroups with minimum of 100.0% of species having 
+single-copy genes in any orthogroup
+
+Inferring multiple sequence alignments for species tree
+-------------------------------------------------------
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   4265/4265 0:58:04
+
+Inferring remaining multiple sequence alignments and gene trees
+---------------------------------------------------------------
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   12340/12340 4:56:53
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:17:18[0m[39;49m : Done MSA/Trees[0m
+
+Best outgroup(s) for species tree
+---------------------------------
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:17:18[0m[39;49m : Starting STRIDE[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:18:29[0m[39;49m : Done STRIDE[0m
+Observed 1522 well-supported, non-terminal duplications. 1517 support the best 
+root and 5 contradict it.
+Best outgroup for species tree:
+  oryLat_new_ids_protein, danRer_new_ids_protein
+
+Reconciling gene trees and species tree
+---------------------------------------
+Outgroup: oryLat_new_ids_protein, danRer_new_ids_protein
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:18:29[0m[39;49m : Starting reconciliation and orthologues[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:18:29[0m[39;49m : Inferring orthologues from gene trees[0m
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   14219/14219 0:00:56
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:19:25[0m[39;49m : Done writing orthologs[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:19:25[0m[39;49m : Done of orthologues[0m
+
+Writing results files
+=====================
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:19:25[0m[39;49m : Start writing hierarchical orthogroups files[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:19:25[0m[39;49m : Converting MSA/Trees[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:19:34[0m[39;49m : Updating MSA/Trees[0m
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:22:53[0m[39;49m : Done updating MSA/Trees[0m
+Processing... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   17864/17864 0:00:55
+[1;36;49m2026[0m[39;49m-[0m[1;36;49m11[0m[39;49m-[0m[1;36;49m05[0m[39;49m [0m[1;92;49m19:23:52[0m[39;49m : Done writing files[0m
+
+Summary: 
+ OrthoFinder assigned 290143 genes (96.9% of total) to 20508 orthogroups.       
+ 50% of genes were in orthogroups with 14 or more genes (G50 was 14) and were   
+ contained in the largest 6583 orthogroups (O50 was 6583).                      
+ There were 10141 orthogroups with all species present and 5669 of these        
+ consisted entirely of single-copy genes.                                       
+
+[39;49mResults directory:[0m
+[39;49m    [0m[38;5;36;49m/data/btec_640/genomics_project/aves_group1/analysis/orthofinder/OrthoFinder[0m
+[38;5;36;49m/Results_Nov05/[0m
+
+
+[39;49mCITATION:[0m
+[39;49m When publishing work that uses [0m[38;5;136;49mOrthoFinder[0m[39;49m please cite:[0m
+[39;49m Emms D.M., Liu Y., Belcher L., Holmes J. & Kelly S. [0m[1;39;49m([0m[1;36;49m2025[0m[1;39;49m)[0m[39;49m, bioRxiv [0m]8;id=2727510;https://doi.org/10.1101/2025.07.15.664860\[4;38;5;36;49mhttps://doi.org/10.1101/2025.07.15.664860[0m]8;;\
+[39;49m Emms D.M. & Kelly S. [0m[1;39;49m([0m[1;36;49m2019[0m[1;39;49m)[0m[39;49m, Genome Biology [0m[1;92;49m20:238[0m
+
+[39;49m If you use the species tree in your work then please also cite:[0m
+[39;49m Emms D.M. & Kelly S. [0m[1;39;49m([0m[1;36;49m2017[0m[1;39;49m)[0m[39;49m, MBE [0m[1;35;49m34[0m[1;39;49m([0m[1;36;49m12[0m[1;39;49m)[0m[39;49m: [0m[1;36;49m3267[0m[39;49m-[0m[1;36;49m3278[0m
+[39;49m Emms D.M. & Kelly S. [0m[1;39;49m([0m[1;36;49m2018[0m[1;39;49m)[0m[39;49m, bioRxiv [0m]8;id=2727514;https://doi.org/10.1101/267914\[4;38;5;36;49mhttps://doi.org/10.1101/267914[0m]8;;\
+
+[38;5;136;49mOrthoFinder[0m[39;49m finished in [0m[1;32;49m61581.[0m[32;49m366413[0m[39;49ms[0m
+

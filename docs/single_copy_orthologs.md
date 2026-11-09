@@ -429,8 +429,34 @@ seqkit grep -n -r -p "protein_id=" input_data/${YOUR_NAME_VARIABLE}_cds.fna | se
 
 
 Check and report how many sequences did you remove?
+>- Sequences deleted for oryLat: 99
+>- Sequences deleted for danRer: 161
+>- Sequences deleted for buBuf: 247
+>- Sequences deleted for ranTem: 636
+>- Sequences deleted for xenTro: 352
+>- Sequences deleted for chrPic: 383
+>- Sequences deleted for allMis: 321
+>- Sequences deleted for anoCar: 176
+>- Sequences deleted for anaPla: 106
+>- Sequences deleted for taeGut: 73
+>- Sequences deleted for galGal: 308
+>- Sequences deleted for bosTau: 363
+>- Sequences deleted for musMus: 720
+>- Sequences deleted for homSap: 1703
+>- Sequences deleted for takRub: 209
+
+
 Write the command you used to count how many sequences you removed?
 >- So we have the complete.fna file and new cds file without the pseudogene and partial gene sequences. So we get the number of sequences for both the files and substract sequences from the other.
+
+# Code to count sequences deleted
+while read -r COL1 COL2
+do 
+    seqkit stats $INPUTDIR/$COL1/${COL1}_cds.fna 
+    echo "Number of sequences in ${COL1}_cds.fna: $(seqkit stats $INPUTDIR/$COL1/${COL1}_cds.fna | awk 'NR==2 {print $4}')"
+    seqkit stats $ANALYSISDIR/${COL2}_complete.fna
+    echo "Number of sequences in ${COL2}_complete.fna: $(seqkit stats $ANALYSISDIR/${COL2}_complete.fna | awk 'NR==2 {print $4}')"
+done < $SPECIESCODE
 
  #### Keep the longest CDS per gene
 
