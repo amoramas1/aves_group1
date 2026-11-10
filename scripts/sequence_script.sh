@@ -66,13 +66,3 @@ do
 done < $SPECIESCODE
 
 
-PROJECTDIR="$HOME/btec_640/genomics_project"
-REPODIR="${PROJECTDIR}/aves_group1"
-
-INPUTDIR="${PROJECTDIR}/input_data"
-ANALYSISDIR="${REPODIR}/analysis"
-OUTPUTDIR="${REPODIR}/output_data"
-DOCDIR="${REPODIR}/docs"
-SPECIESCODE="${DOCDIR}/species_code.txt"
-
-seqkit grep -n -r -p "protein_id=" $INPUTDIR/Takifugu_rubripes/Takifugu_rubripes_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > $ANALYSISDIR/takRub_complete.fna

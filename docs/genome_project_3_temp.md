@@ -196,3 +196,4 @@ seqkit stats $INPUTDIR/Takifugu_rubripes/Takifugu_rubripes_cds.fna
 echo "Number of sequences in Takifugu_rubripes_cds.fna: $(seqkit stats $INPUTDIR/Takifugu_rubripes/Takifugu_rubripes_cds.fna | awk 'NR==2 {print $4}')"
 seqkit stats $ANALYSISDIR/takRub_complete.fna
 echo "Number of sequences in $ANALYSISDIR/takRub_complete.fna: $(seqkit stats $ANALYSISDIR/takRub_complete.fna | awk 'NR==2 {print $4}')"
+
