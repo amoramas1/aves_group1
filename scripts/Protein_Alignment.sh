@@ -9,7 +9,6 @@ Protein_Alignment.sh
 
 PROJECTDIR="$HOME/btec_640/genomics_project"
 REPODIR="${PROJECTDIR}/aves_group1"
-
 INPUTDIR="${PROJECTDIR}/input_data"
 ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"

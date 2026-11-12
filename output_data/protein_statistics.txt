@@ -43,5 +43,8 @@ file                                                                            
 /data/btec_640/genomics_project/input_data/Oryzias_latipes/Oryzias_latipes_protein.faa                        FASTA   Protein    62,241  52,260,064       31    839.6   27,915  363  595  1,030        0  1,149    2,735       0       0        0      0     63
 /data/btec_640/genomics_project/input_data/Rana_temporaria/Rana_temporaria_protein.faa                        FASTA   Protein    41,969  29,764,708       31    709.2   37,231  311  490    835        0    954    2,121       0       0        0      0    401
 /data/btec_640/genomics_project/input_data/Taeniopygia_guttata/Taeniopygia_guttata_protein.faa                FASTA   Protein    47,631  37,328,594       31    783.7   35,228  340  556    959        0  1,076    2,220       0       0        0      0    606
+<<<<<<< HEAD
 /data/btec_640/genomics_project/input_data/Takifugu_rubripes/Takifugu_rubripes_protein.faa                    FASTA   Protein    46,771  34,678,226       31    741.4   31,789  332  527    889        0    987    2,276       0       0        0      0    519
+=======
+>>>>>>> 129254c9d4ed8f11b7496d5f174484e06e60befb
 /data/btec_640/genomics_project/input_data/Xenopus_tropicalis/Xenopus_tropicalis_protein.faa                  FASTA   Protein    44,556  32,002,685       31    718.3   33,494  307  491    846        0    984    2,200       0       0        0      0    161

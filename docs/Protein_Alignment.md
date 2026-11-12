@@ -12,4 +12,20 @@ Step 1: The common link between the longest_ids.fna and orthologs file is the he
 
 Step 2: So we make a loop that finds headers in both the files and compare them, finally print and save it in a file. So we have both protein sequence from orthofinder and nucleotide sequence from longest_ids.fna in a single output with their common header.
 
+### Joshua - Workflow ideation
 
+Step 1: Identify single-copy orthogroups and read each protein FASTA file from OrthoFinder.
+
+Step 2: Extract protein sequence IDs and identify which species and sequence IDs belong to each.
+
+Step 3: Find the CDS sequences which hold our nucelotide sequences but do this use the IDs in the protein sequence files.
+
+Step 4: Using a loop we can compare the headers in both protein and longest sequence files. Retreive the matching sequences through identifying the headers. The retrieved sequences will then be combined into one nucleotide FASTA file per orthogroup.
+
+
+### Andres - Workflow ideation
+Step 1: Since the only thing on either file that stays constant are the headers, we find the files for longest_ids.fna and the orthofinder file for the species.
+
+Step 2: We can create a loop where we have the entry for each gene to be printed onto a new file of both its nucleotide and amino acid form. 
+
+Step 3: Repeat for everything
