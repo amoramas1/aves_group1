@@ -18,11 +18,13 @@ ORTHODIR="$ANALYSISDIR/orthofinder/OrthoFinder/Results_Nov05"
 
 
 #First we made two columns with information of Nt filename and Species gene number
-grep homSap OG* | head
 grep homSap OG* | sed 's/:>/\t/g' > $DOCDIR/orthogroup_index.txt
 
 # First we make a loop to rename nucleotide filename 
-
+While read - r OG HEADER
+do
+    grep $HEADER homSap_headers_index.txt | sed 's/].*//g';s/lcl.*.gene=/\t${OG}/g' > headers_genes.txt
+done < orthogroup_index.txt
 
 # Assign file names for output
 # Find orthogroup header, gene and sp (humans)
