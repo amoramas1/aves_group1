@@ -487,3 +487,22 @@ What each part of the pipe produces (we checked each one with `| head`):
 **Would this work for any file?** No. It only works for **NCBI** files, because it relies on the `[gene=...]` tag in the header. Files from other databases (e.g. Ensembl) write the gene name in a different way, so the `match()` pattern would need to be changed. If a header had no `[gene=...]` tag, `match()` would fail and all those sequences would end up under the same empty gene name.
 
 **Result (human):
+
+**Syntax for `seqkit replace`:** 
+`
+seqkit replace -p '.+' -r "${COL2}_{nr}" --nr-width 5 $ANALYSISDIR/${COL2}_longest.fna > $ANALYSISDIR/${COL2}_longest_ids.fna
+`
+> -p = search for a regular pattern
+> -r = replace text
+> {nr} = record numbers and list as consecutive numbers
+> seqkit replace 
+
+# 3. Translate the clean CDS into proteins
+**Explain Why do we translate the CDS file and not a gene (genomic) sequence? What would happen if we translated a gene sequence directly? (Hint: a gene sequence is the entire DNA sequence from the genome)**
+> The CDS file only contains the specific genes of interest instead of everything including non-coding sequences which would be a huge amount of unecessary data. 
+
+**Write and explain the syntax of seqkit translate**
+`
+ seqkit translate FILE
+ `
+ > Translating nucleotides to codons based on NCBI database
