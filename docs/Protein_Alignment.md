@@ -36,3 +36,4 @@ Step 3: Repeat for everything
 3. Add the gene name by matching the headers
 4. Create a file that contains both the nucleotide sequence and gene name for each orthogroup and species
 5. Remove the stop codon. 
+
