@@ -29,3 +29,9 @@ Step 1: Since the only thing on either file that stays constant are the headers,
 Step 2: We can create a loop where we have the entry for each gene to be printed onto a new file of both its nucleotide and amino acid form. 
 
 Step 3: Repeat for everything
+
+What it actually does:
+#Created our directory to store the protein alignments inside of orthogroup directory.
+#Ran through all the single copy orthologue files generated previously in orthofinder_script. 
+#Made a txt file with the Nt file names for homSap and species gene number. 
+#Each of these homSap gene numbers were then assigned to their gene names.
