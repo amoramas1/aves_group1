@@ -19,7 +19,7 @@ ORTHODIR="$ANALYSISDIR/orthofinder/OrthoFinder/Results_Nov05"
 
 
 #First we made two columns with information of Nt filename and homSap gene namw
-#grep homSap $ORTHODIR/Single_Copy_Orthologue_Sequences/OG* | sed 's/:>/\t/g' | sed 's/.*OG/OG/g;s/.fa//g' | awk '{print $2"\t"$1}' > $DOCDIR/orthogroup_index.txt
+grep homSap $ORTHODIR/Single_Copy_Orthologue_Sequences/OG* | sed 's/:>/\t/g' | sed 's/.*OG/OG/g;s/.fa//g' | awk '{print $2"\t"$1}' > $DOCDIR/orthogroup_index.txt
 
 # First we make a loop to look at homSap Headers and find the gene ID make two columns 
 while read -r OG HEADER
