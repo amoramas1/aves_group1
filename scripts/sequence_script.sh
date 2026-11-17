@@ -44,10 +44,10 @@ seqkit replace -p '.+' -r "${COL2}_{nr}" --nr-width 5 $ANALYSISDIR/${COL2}_longe
 #3. Let's add the new headers to our original headers 
 seqkit seq -n $ANALYSISDIR/${COL2}_longest_ids.fna > $ANALYSISDIR/${COL2}_new_ids.tmp
 
-#paste $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp > $ANALYSISDIR/${COL2}_headers_index.txt
+paste $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp > $ANALYSISDIR/${COL2}_headers_index.txt
 # A good way to not generate hundreds of files that you dont need in the future, is to delete temprary files such as the original headers and new headers, we just want to keep the final table that has both.
 
-#rm $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp
+rm $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp
 
 # you can use rm *tmp but I would recomend to avoid using * when you are learning
 done < $SPECIESCODE
