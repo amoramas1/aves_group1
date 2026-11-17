@@ -29,3 +29,10 @@ Step 1: Since the only thing on either file that stays constant are the headers,
 Step 2: We can create a loop where we have the entry for each gene to be printed onto a new file of both its nucleotide and amino acid form. 
 
 Step 3: Repeat for everything
+
+### Brooke - Workflow
+1. Identify the similarity between the protein and nucleotide sequences for each gene/orthogroup - i.e. headers
+2. Take the headers and match to each orthogroup
+3. Add the gene name by matching the headers
+4. Create a file that contains both the nucleotide sequence and gene name for each orthogroup and species
+5. Remove the stop codon. 
