@@ -43,8 +43,13 @@ What it actually does:
 3. Add the gene name by matching the headers
 4. Create a file that contains both the nucleotide sequence and gene name for each orthogroup and species
 5. Remove the stop codon. 
-<<<<<<< HEAD
 
-=======
->>>>>>> c4c0ebbebd32690196ca29a708b465a99fd408a2
->>>>>>> 0332544cf563519719e42677b173ed03c34b840e
+### Anesu - Workflow ideation
+Step 1: first we can combine all 15 longest_ids.fna files into one CDS file, so every species sequences can be searched in one place.
+
+Step 2: Then we loop over each single-copy orthogroup file from OrthoFinder and pull out the 15 protein IDs it contains.
+
+Step 3: We use those IDs to retrieve the matching nucleotide sequences from the combined CDS file and save them as one nucleotide FASTA file per orthogroup. 
+
+Step 4: To add the gene name, we can find the human ID  in each orthogroup and look it up in our txt file, where the gene name is inside. 
+
