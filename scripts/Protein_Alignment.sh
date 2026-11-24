@@ -6,7 +6,7 @@
 ## Description: 
 
 
-#Directories
+#Dedining Directories
 HOME="/data"
 PROJECTDIR="$HOME/btec_640/genomics_project"
 REPODIR="${PROJECTDIR}/aves_group1"
@@ -49,11 +49,12 @@ seqkit grep -f ${DOCDIR}/${OG}_header.txt ${ANALYSISDIR}/all_species_longest_ids
 done < $DOCDIR/final_table.txt
 
 
+mkdir -p ${ANALYSISDIR}/sequence_analysis/No_Stop
 
 # Remove the * (stop codon) at the end of the PROTEIN sequence file
-/data/btec_640/genomics_project/aves_group1/analysis/all_cds.faa
 
-seqkit replace -s -p '\*$' -r '' ${ANALYSISDIR}/all_cds.faa > ${ANALYSISDIR}/all_cds_
+seqkit replace -s -p '\*$' -r '' ${ANALYSISDIR}/orthofinder/*_new_ids_protein.faa > ${ANALYSISDIR}/sequence_analysis/No_Stop/*_protein_NoStop.faa
 
 # CDS: remove the last 3 nucleotides if they correspond to a stop codon at the end  of each sequence
-seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${YOUR_NUCLEOTIDE_FILE_FROM_STEP_2a} > ${NUCLEOTIDE_WITHOUT_STOP_CODON_OUTPUT}.fas
+
+seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' $ANALYSISDIR/sequence_analysis/${OG}_${GENE}.fna > ${ANALYSISDIR}/sequence_analysis/No_Stop/${OG}_${GENE}_Nt_NoStop.fna
