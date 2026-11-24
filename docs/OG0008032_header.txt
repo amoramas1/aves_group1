@@ -1,0 +1,15 @@
+allMis_01100
+anaPla_04100
+anoCar_00231
+bosTau_08867
+bufBuf_11031
+chrPic_06597
+danRer_15568
+galGal_04198
+homSap_02288
+musMus_19642
+oryLat_14811
+ranTem_10889
+taeGut_04586
+takRub_03723
+xenTro_10436
