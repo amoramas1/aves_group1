@@ -16,18 +16,19 @@ DOCDIR="${REPODIR}/docs"
 SPECIESCODE="${DOCDIR}/species_code.txt"
 ORTHODIR="$ANALYSISDIR/orthofinder/OrthoFinder/Results_Nov05"
 
-ALNOUT="_codon_alignment_final.fasta" 
-TREE="${REPODIR}/aves_tree.nwk"
-SELECTIONOUT="_busted.json"
-CPU=2
+ALNOUT="${ANALYSISDIR}/codon_alignments" # FOLDER with the *_final_aln.fasta files 
+TREE="${REPODIR}/aves_tree.nwk" # labelled bird species tree
+SELECTIONOUT="${ANALYSISDIR}/busted" # FOLDER for the BUSTED .json results
+CPU=2 # HyPhy uses ALL CPUs if not set
 
-mkdir -p $SELECTIONOUT
 
-while read -r COL1 COL2 COL3
+mkdir -p ${ANALYSISDIR}/busted
+
+while read -r CODE OG GENE
 do
     hyphy CPU=2 busted \
-   --alignment ${COL1}_${COL3}${ALNOUT} \
+   --alignment ${ALNOUT}/${CODE}_${GENE}.fasta \
    --tree ${TREE} \
    --branches Foreground \
-   --output ${COL1}_${COL3}${SELECTIONOUT}
+   --output ${SELECTIONOUT}/${OG}_busted.json
 done < ${DOCDIR}/final_table.txt
