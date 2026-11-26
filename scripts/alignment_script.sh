@@ -21,6 +21,16 @@ PAL2NAL="${HOME}/btec_640/PAL2NAL"
 CDS_DIR=
 SELECTION_DIR="${ANALYSISDIR}/selection_analysis"
 
+# Make directory for No Stop sequence
+mkdir -p ${ANALYSISDIR}/sequence_analysis/No_Stop
+
+# Remove the * (stop codon) at the end of the PROTEIN sequence file
+
+seqkit replace -s -p '\*$' -r '' ${ANALYSISDIR}/orthofinder/*_new_ids_protein.faa > ${ANALYSISDIR}/sequence_analysis/No_Stop/*_protein_NoStop.faa
+
+# CDS: remove the last 3 nucleotides if they correspond to a stop codon at the end  of each sequence
+
+seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' $ANALYSISDIR/sequence_analysis/${OG}_${GENE}.fna > ${ANALYSISDIR}/sequence_analysis/No_Stop/${OG}_${GENE}_Nt_NoStop.fna
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
 
