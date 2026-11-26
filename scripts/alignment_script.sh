@@ -34,7 +34,7 @@ do
     seqkit replace -s -p '\*$' -r '' ${ORTHODIR}/${PREFIX}.fa > ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa
 
     # 2. Remove the stop codon at the end of the CDS sequences
-    seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${CDS_DIR}/${PREFIX}_*.fasta > ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta
+    seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${ANALYSISDIR}/selection_analysis/${PREFIX}.fna > ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta
 
     # 3. Protein alignment
     mafft --auto --quiet ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa > ${SELECTION_DIR}/proteins/${PREFIX}_protein.aln
