@@ -37,12 +37,12 @@ do
     seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${CDS_DIR}/${PREFIX}_*.fasta > ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta
 
     # 3. Protein alignment
-    mafft --auto --quiet ${SELECTION_DIR}/${PREFIX}_protein_final.faa > ${SELECTION_DIR}/${PREFIX}_protein.aln
+    mafft --auto --quiet ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa > ${SELECTION_DIR}/proteins/${PREFIX}_protein.aln
 
     # 4. Codon alignment
-    ${PAL2NAL} ${SELECTION_DIR}/${PREFIX}_protein.aln ${SELECTION_DIR}/${PREFIX}_cds_final.fasta -output fasta > ${SELECTION_DIR}/${PREFIX}_codon_aln.fasta
+    ${PAL2NAL} ${SELECTION_DIR}/proteins/${PREFIX}_protein.aln ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta -output fasta > ${SELECTION_DIR}/nucleotides/${PREFIX}_codon_aln.fasta
 
     # 5. Remove the numbers from the headers: homSap_125 -> homSap
-    seqkit replace -p '_[0-9]+$' -r '' ${SELECTION_DIR}/${PREFIX}_codon_aln.fasta > ${SELECTION_DIR}/${PREFIX}_final_aln.fasta
+    seqkit replace -p '_[0-9]+$' -r '' ${SELECTION_DIR}/nucleotides/${PREFIX}_codon_aln.fasta > ${SELECTION_DIR}/${PREFIX}_final_aln.fasta
 
 done < ${SELECTION_DIR}/OG_prefix.txt
