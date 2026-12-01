@@ -5,7 +5,7 @@ PROJECT_DIR="$HOME/btec_640/genomics_project/aves_group1"
 ORTHOFINDER_DIR="${PROJECT_DIR}/analysis/orthofinder/OrthoFinder/Results_Nov05/Orthogroups"
 
 # Define output directory
-OG_DIR="${PROJECT_DIR}/analysis/orthogroups"
+OG_DIR="${PROJECT_DIR}/analysis/orthogroups_lost_in_birds"
 
 # Define input table
 OG_TABLE="${ORTHOFINDER_DIR}/Orthogroups.GeneCount.tsv"
