@@ -4,16 +4,21 @@
 ## Date: 10/21/2026
 ## Description: This script downloads the genome assemblies for a list of species, extracts the coding sequences (CDS) and protein sequences, and generates summary statistics for each species. It also combines assembly metadata into a single file and creates a genome summary table.
 
+# Define Project Directory
 PROJECTDIR="$HOME/btec_640/genomics_project"
+# Define GitHub Repository Directory
 REPODIR="${PROJECTDIR}/aves_group1"
-
+# Define Input, Analysis, and Output Directories
 INPUTDIR="${PROJECTDIR}/input_data"
 ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"
+# Define Species List File
 SPECIESLIST="${INPUTDIR}/species.txt"
 
+# Create necessary directories
 mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
 
+# Read species names from the species list and download genome assemblies, extract CDS and protein sequences
 while read -r SPECIES
 do
    NAME=$(echo "${SPECIES}" | tr ' ' '_') 
