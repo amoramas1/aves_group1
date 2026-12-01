@@ -1,5 +1,6 @@
 
-#!/bin/bash
+### FIltering orthogroups for potential gene losses in birds and single-copy orthologs across all species
+### Author: Joshua Thomas
 
 # Define project directory
 PROJECT_DIR="$HOME/btec_640/genomics_project/aves_group1"
