@@ -16,10 +16,12 @@ OUTPUTDIR="${REPODIR}/output_data"
 DOCDIR="${REPODIR}/docs"
 SPECIESCODE="${DOCDIR}/species_code.txt"
 ORTHODIR="${ANALYSISDIR}/orthofinder/OrthoFinder/Results_Nov05/Single_Copy_Orthologue_Sequences"
+# Define the directory for PAL2NAL, which is used for codon alignment
 PAL2NAL="${HOME}/btec_640/PAL2NAL"
-# /data/btec_640/genomics_project/aves_group1/analysis/all_species_longest_ids.fna
-CDS_DIR=${SELECTION_DIR}/nucleotides
+# Define the directory for the selection analysis
 SELECTION_DIR="${ANALYSISDIR}/selection_analysis"
+# Define the directory for the selection analysis output in nucleotides
+CDS_DIR=${SELECTION_DIR}/nucleotides
 
 
 ## Create a log file with all the Orthogroups names to assign a PREFIX
@@ -31,10 +33,10 @@ ls ${ORTHODIR} | sed 's/\.fa$//' > ${SELECTION_DIR}/OG_prefix.txt
 while read -r PREFIX
 do
     # 1. Remove the stop codon at the end of the PROTEIN sequences
-   # seqkit replace -s -p '\*$' -r '' ${ORTHODIR}/${PREFIX}.fa > ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa
+   seqkit replace -s -p '\*$' -r '' ${ORTHODIR}/${PREFIX}.fa > ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa
 
     # 2. Remove the stop codon at the end of the CDS sequences
-   # seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${ANALYSISDIR}/selection_analysis/${PREFIX}.fna > ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta
+   seqkit replace -s -p '(?i)(TAA|TAG|TGA)$' -r '' ${ANALYSISDIR}/selection_analysis/${PREFIX}.fna > ${SELECTION_DIR}/nucleotides/${PREFIX}_cds_final.fasta
 
     # 3. Protein alignment
     mafft --auto --quiet ${SELECTION_DIR}/proteins/${PREFIX}_protein_final.faa > ${SELECTION_DIR}/proteins/${PREFIX}_protein.aln

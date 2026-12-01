@@ -1,6 +1,6 @@
 ## Author: Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart, Joshua Thomas
 ## Date: 10/21/2026
-## Description: 
+## Description: This script extracts the longest isoform for each gene in each species, renames the headers, and translates the nucleotide sequences into protein sequences. The output files are saved in the analysis directory for further analysis.
 
 
 PROJECTDIR="$HOME/btec_640/genomics_project"
@@ -10,14 +10,15 @@ INPUTDIR="${PROJECTDIR}/input_data"
 ANALYSISDIR="${REPODIR}/analysis"
 OUTPUTDIR="${REPODIR}/output_data"
 DOCDIR="${REPODIR}/docs"
+# Define the species code file that contains the mapping of species names to their corresponding codes
 SPECIESCODE="${DOCDIR}/species_code.txt"
 
+# Create files that contain the longest isoform for each gene in each species, rename the headers, and translate the nucleotide sequences into protein sequences. The output files are saved in the analysis directory for further analysis.
 while read -r COL1 COL2
 do  
+# Extract complete coding sequences
    seqkit grep -n -r -p "protein_id=" $INPUTDIR/$COL1/${COL1}_cds.fna | seqkit grep -n -r -v -p "pseudo=true" -p "partial=" > $ANALYSISDIR/${COL2}_complete.fna
-
-       # seqkit fx2tab -n -l $ANALYSISDIR/${COL2}_complete.fna | awk -F'\t' '{ match($1, /\[gene=[^]]+\]/); gene = substr($1, RSTART+6, RLENGTH-7); split($1, id, " "); print gene "\t" id[1] "\t" $2 }' | sort -t$'\t' -k1,1 -k3,3nr | awk -F'\t' '!seen[$1]++ {print $2}' > $ANALYSISDIR/${COL2}_longest_ids.txt
-
+# Identify the longest isoform for each gene
    seqkit fx2tab -n -l "$ANALYSISDIR/${COL2}_complete.fna" \
   | awk -F'\t' '
      {
@@ -28,11 +29,12 @@ do
       }
       END { for (g in best) print best[g] }
     ' > "$ANALYSISDIR/${COL2}_longest_ids.txt"
-
+# Extract the longest isoform sequences
     seqkit grep -f $ANALYSISDIR/${COL2}_longest_ids.txt $ANALYSISDIR/${COL2}_complete.fna > $ANALYSISDIR/${COL2}_longest.fna
 
 done < $SPECIESCODE
 
+# Rename headers and translate sequences
 while read -r COL1 COL2
 do  
 #1. Save the original headers (in the same order as the file)
@@ -44,12 +46,12 @@ seqkit replace -p '.+' -r "${COL2}_{nr}" --nr-width 5 $ANALYSISDIR/${COL2}_longe
 #3. Let's add the new headers to our original headers 
 seqkit seq -n $ANALYSISDIR/${COL2}_longest_ids.fna > $ANALYSISDIR/${COL2}_new_ids.tmp
 
+# 4. Combine the original headers and new headers into a single file
 paste $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp > $ANALYSISDIR/${COL2}_headers_index.txt
-# A good way to not generate hundreds of files that you dont need in the future, is to delete temprary files such as the original headers and new headers, we just want to keep the final table that has both.
 
+# Remove temporary files
 rm $ANALYSISDIR/${COL2}_new_ids.tmp $ANALYSISDIR/${COL2}_original_headers.tmp
 
-# you can use rm *tmp but I would recomend to avoid using * when you are learning
 done < $SPECIESCODE
 
 ######
@@ -58,8 +60,10 @@ done < $SPECIESCODE
 ### done
 
 ###seqkit translate
+# Make a new directory for the Orthofinder results
 mkdir -p $ANALYSISDIR/orthofinder/
 
+# Translate nucleotide sequences to protein sequences
 while read -r COL1 COL2
 do
     seqkit translate $ANALYSISDIR/${COL2}_longest_ids.fna > $ANALYSISDIR/orthofinder/${COL2}_new_ids_protein.faa

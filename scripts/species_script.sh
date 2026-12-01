@@ -22,7 +22,6 @@ mkdir -p "${INPUTDIR}" "${ANALYSISDIR}" "${OUTPUTDIR}"
 while read -r SPECIES
 do
    NAME=$(echo "${SPECIES}" | tr ' ' '_') 
-
    datasets download genome taxon "${SPECIES}" --reference --assembly-source RefSeq --include cds,protein --filename "${INPUTDIR}/${NAME}.zip"
    unzip -o "${INPUTDIR}/${NAME}.zip" -d "${INPUTDIR}/${NAME}"
 
@@ -31,6 +30,7 @@ do
 
 done < "${SPECIESLIST}"
 
+# Remove the downloaded zip files to save space
 rm ${INPUTDIR}/*.zip
 
 # Combine assembly metadata JSONL files from all species into one file
@@ -38,5 +38,6 @@ cat ${INPUTDIR}/*/ncbi_dataset/data/assembly_data_report.jsonl > ${OUTPUTDIR}/al
 # Convert the combined metadata into a tab-separated genome summary table
 dataformat tsv genome --inputfile ${OUTPUTDIR}/all_assembly_reports.jsonl --fields accession,organism-name,assminfo-name,annotinfo-featcount-gene-protein-coding > ${OUTPUTDIR}/genomes_summary.tsv
 
+# Generate summary statistics for the coding sequences (CDS) and protein sequences of all species
 seqkit stats --all ${INPUTDIR}/*/*_cds.fna >> ${OUTPUTDIR}/cds_statistics.txt
 seqkit stats --all ${INPUTDIR}/*/*_protein.faa >> ${OUTPUTDIR}/protein_statistics.txt
