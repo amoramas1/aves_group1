@@ -3,10 +3,10 @@
 
 ## Author: Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart, Joshua Thomas
 ## Date: 11/09/2026
-## Description: 
+## Description: The goal of this script is to match the protein and nucleotide files using human gene annotation as the index
 
 
-#Dedining Directories
+#Defining Directories
 HOME="/data"
 PROJECTDIR="$HOME/btec_640/genomics_project"
 REPODIR="${PROJECTDIR}/aves_group1"
