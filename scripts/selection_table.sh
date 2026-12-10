@@ -17,24 +17,23 @@ BUSTED_DIR="${SELECTION_DIR}/busted"
 # Define the directory for the selection analysis output in nucleotides
 CDS_DIR=${SELECTION_DIR}/nucleotides
 
-GROUP=aves #change it if needed
+GROUP=aves 
 #1. Create the headers of your final table
 
 echo -e "/data/btec_640/genomics_project/aves_group1/analysis/busted" > ${SELECTION_DIR}/busted_all_genes_${GROUP}.tsv
 
-##This commands are for a single file, convert this to a LOOP and assign the variables to substitute OG0000...
-#OPEN THE LOOP 
- while read SPC OG GENE
- do
+# 2. Loop through the orthogroups and extract the p-values from the BUSTED output files, and save them into a single table
+ while read -r SPC OG GENE
+  do
 
    # Get the p-value for each gene, from the BUSTED outtput 
    P=$(jq -r '."test results"."p-value"' ${BUSTED_DIR}/${OG}_busted.json) #OG00000 Is just an example, make this into a loop (i.e. use variables)
  # Get the gene name (column 3 of the gene table ${GENE_TABLE})
 
-   GENE=$(grep -w "^${OG}" ${DOCDIR}/final_table.txt | awk '{print $3}') #Check that in your table column 3 is actually the gene id
+   GENE=$(grep -w "^${OG}" ${DOCDIR}/final_table.txt | awk '{print $3}') 
    echo -e "${OG}\t${GENE}\t${P}" >> ${SELECTION_DIR}/busted_all_genes_${GROUP}.tsv
 
-  done < ${DOCDIR}/final_table.txt #This is the file with the list of OGs, make sure to use the correct path
+  done < ${DOCDIR}/final_table.txt 
 #After the loop, filter the genes with evidence of positive selection (p < 0.05)
 
 
