@@ -8,9 +8,13 @@ ___________________________________________________________
 
 ### Dhanya - Workflow ideation
 
->- Step 1: The common link between the longest_ids.fna and orthologs file is the header (it is the short headers that we made into a species.txt file)
+>- Step 1: The common link between the longest_ids.fna and the orthologs protein files is the header (the short headers we made). The same short header is used for a gene's protein in the Orthofinder file and for its nucleotide sequence in longest_ids.fna. 
 
->- Step 2: So we make a loop that finds headers in both the files and compare them, finally print and save it in a file. So we have both protein sequence from orthofinder and nucleotide sequence from longest_ids.fna in a single output with their common header.
+>- Step 2: We make a loop that goes through every single-copy orthogroup file (OG*. fa). For each one, we take the list of headers from the protein file (one per species) and use that list to pull out the matching nucleotide sequences from longest_ids.fna (all 15 species combined in one file??). We save these in a new nucleotide file for that orthogroup. 
+
+>- Step 3: To add the gene name, we find the human header in the orthogroup ( from homSap_headers_index.txt) That line has the original NCBI header, and we take the gene name from [gene=...]. We save the nucleotide file as OGxxxx_GENE.fasta 
+
+>- Step: 4: Now we have the relevant files to remove the stop codon (2b)
 
 
 ### Joshua - Workflow ideation
@@ -25,14 +29,14 @@ ___________________________________________________________
 
 
 ### Andres - Workflow ideation
-Step 1: Since the only thing on either file that stays constant are the headers, we find the files for longest_ids.fna and the orthofinder file for the species.
+>- Step 1: Since the only thing on either file that stays constant are the headers, we find the files for longest_ids.fna and the orthofinder file for the species.
 
-Step 2: We can create a loop where we have the entry for each gene to be printed onto a new file of both its nucleotide and amino acid form. 
+>- Step 2: We can create a loop where we have the entry for each gene to be printed onto a new file of both its nucleotide and amino acid form. 
 
-Step 3: Repeat for everything
+>- Step 3: Repeat for everything
 
 ### <<<<<<< HEAD
-What it actually does:
+>- What it actually does:
 #Created our directory to store the protein alignments inside of orthogroup directory.
 #Ran through all the single copy orthologue files generated previously in orthofinder_script. 
 #Made a txt file with the Nt file names for homSap and species gene number. 
@@ -47,10 +51,10 @@ What it actually does:
 
 
 ### Anesu - Workflow ideation
-Step 1: first we can combine all 15 longest_ids.fna files into one CDS file, so every species sequences can be searched in one place.
+>- Step 1: first we can combine all 15 longest_ids.fna files into one CDS file, so every species sequences can be searched in one place.
 
-Step 2: Then we loop over each single-copy orthogroup file from OrthoFinder and pull out the 15 protein IDs it contains.
+>- Step 2: Then we loop over each single-copy orthogroup file from OrthoFinder and pull out the 15 protein IDs it contains.
 
-Step 3: We use those IDs to retrieve the matching nucleotide sequences from the combined CDS file and save them as one nucleotide FASTA file per orthogroup. 
+>- Step 3: We use those IDs to retrieve the matching nucleotide sequences from the combined CDS file and save them as one nucleotide FASTA file per orthogroup. 
 
-Step 4: To add the gene name, we can find the human ID  in each orthogroup and look it up in our txt file, where the gene name is inside. 
+>- Step 4: To add the gene name, we can find the human ID  in each orthogroup and look it up in our txt file, where the gene name is inside. 

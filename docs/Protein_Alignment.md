@@ -1,7 +1,7 @@
 
 
 # Genomics Project- Part 4
-Authors: Brooke, Anesu, Joshua, Andrès
+Authors: Brooke, Anesu, Joshua, Andrès, Dhanya
 ___________________________________________________________
 Date: 6 December 2026
 
