@@ -3,7 +3,7 @@
 ## Filter_Orthogroups.sh
 ### Description: Filtering orthogroups for potential gene losses in birds and single-copy orthologs across all species
 ### Date: 2026-11-30
-### Author: Joshua Thomas
+### Author: Joshua Thomas, Andres Oramas, Anesu Chapfika, Dhanya Keshava Kumar, Brooke Stewart
 
 # Define project directory
 PROJECT_DIR="$HOME/btec_640/genomics_project/aves_group1"
