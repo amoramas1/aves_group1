@@ -402,7 +402,7 @@ Each sequence is renamed with a short code: the first three letters of the genus
 | *Takifugu_rubripes* | takRub |
 
 
-### 2. Filter and rename the sequences with `seqkit`
+### 2a. Filter and rename the sequences with `seqkit`
 - Explain why we need to remove pseudogenes and partial CDS.
 >- Pseudogenes are defunct genomic sequences that closely resemble functional genes but have lost their protein-coding ability due to mutations (like premature stop codons or frameshifts). 
 >- • They create functional "noise": Pseudogenes generally do not produce functional proteins. Including them in gene functional annotation or pathway analyses introduces dead ends and incorrect biological assumptions.
@@ -461,7 +461,7 @@ do
     echo "Number of sequences in ${COL2}_complete.fna: $(seqkit stats $ANALYSISDIR/${COL2}_complete.fna | awk 'NR==2 {print $4}')"
 done < $SPECIESCODE
 
- #### Keep the longest CDS per gene
+ #### 2b Keep the longest CDS per gene
 
 **Issue addressed: 1.** The input for this step is the **filtered** file from 2a (`homSap_complete.fna`), not the original NCBI file.
 
@@ -491,6 +491,7 @@ What each part of the pipe produces (we checked each one with `| head`):
 
 **Result (human):
 
+## 2c
 **Syntax for `seqkit replace`:** 
 `
 seqkit replace -p '.+' -r "${COL2}_{nr}" --nr-width 5 $ANALYSISDIR/${COL2}_longest.fna > $ANALYSISDIR/${COL2}_longest_ids.fna
