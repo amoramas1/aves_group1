@@ -20,7 +20,7 @@ Species
 >- Bufo bufo
 >- Danio rerio
 >- Oryzias latipes
->- Talifugu rubripes
+>- Takifugu rubripes
 
 ## Step 1: Project Setup and Collaborative GitHub Repository (Activity_01)
 
