@@ -37,8 +37,8 @@ mkdir /data/btec_640/genomics_project/aves_group1/analysis/sequence_analysis
 cat ${ANALYSISDIR}/*longest_ids.fna > ${ANALYSISDIR}/all_species_longest_ids.fna
 
 #Match the protein files to nucleotide files from the final table made
-while read SPC OG GENE
+while read -r SPC OG GENE
 do
     seqkit seq -n -i ${ORTHODIR}/Single_Copy_Orthologue_Sequences/${OG}.fa > $DOCDIR/${OG}_header.txt
     seqkit grep -f ${DOCDIR}/${OG}_header.txt ${ANALYSISDIR}/all_species_longest_ids.fna > $ANALYSISDIR/sequence_analysis/${OG}_${GENE}.fna
-done < $DOCDIR/final_table.txt
+done < ${DOCDIR}/final_table.txt
